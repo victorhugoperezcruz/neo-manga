@@ -8,9 +8,18 @@ yarn-error.log*
 # Ignorar dependencias (¡muy importante!)
 node_modules/
 /client/node_modules/
+/server/node_modules/
 dist/
+build/
 .pnp
 .pnp.js
+
+# Variables de entorno (¡MUY IMPORTANTE! No subir contraseñas)
+.env
+.env.local
+.env.development
+.env.production
+*.env
 
 # Archivos de configuración de editores
 .vscode/
@@ -24,3 +33,7 @@ dist/
 # Archivos de sistema operativo
 .DS_Store
 Thumbs.db
+
+# Archivos de caché
+.cache/
+*.cache
