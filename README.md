@@ -27,22 +27,31 @@ Aplicación web full-stack para la exploración, catalogación y gestión de man
 
 Neo Manga Project sigue una arquitectura cliente-servidor desacoplada:
 
-```
-+---------------------------+        HTTP / JSON (CORS)        +-----------------------------+
-|     Frontend (client/)    |  ----------------------------->  |      Backend (server/)      |
-|  Angular 20 + TypeScript  |         Authorization:           |   Node.js (ESM) + Express   |
-|  Bootstrap 5.3 + RxJS     |         Bearer <JWT>             |   Middleware Auth / Admin   |
-+---------------------------+  <-----------------------------  +--------------+--------------+
-                                                                              |
-                                                                              | Mongoose ODM
-                                                                              v
-                                                               +-----------------------------+
-                                                               |           MongoDB           |
-                                                               |  Colecciones:               |
-                                                               |  - users                    |
-                                                               |  - mangas                   |
-                                                               |  - reviews                  |
-                                                               +-----------------------------+
+```mermaid
+flowchart LR
+    subgraph Frontend["Frontend (client/)"]
+        UI["Angular 20 SPA (Bootstrap 5.3)"]
+        Services["Servicios y Rutas (TypeScript / RxJS)"]
+        UI --> Services
+    end
+
+    subgraph Backend["Backend (server/)"]
+        API["Express 4 API REST (Node.js ESM)"]
+        MW["Middlewares (CORS / JWT Auth / Admin)"]
+        Routes["Rutas (/auth, /mangas, /reviews, /users)"]
+        API --> MW --> Routes
+    end
+
+    subgraph Database["MongoDB"]
+        Users[("users")]
+        Mangas[("mangas")]
+        Reviews[("reviews")]
+    end
+
+    Services <-->|"HTTP / JSON + Bearer JWT"| API
+    Routes <-->|"Mongoose ODM"| Users
+    Routes <-->|"Mongoose ODM"| Mangas
+    Routes <-->|"Mongoose ODM"| Reviews
 ```
 
 - **Frontend (`client/`)**: Aplicación de una sola página (SPA) construida con componentes *standalone* de Angular 20, enrutamiento reactivo, formularios reactivos y estilos con Bootstrap 5.3 en modo oscuro.
